@@ -1,12 +1,41 @@
 -- ADVANCED QUESTIONS
-
+SELECT * FROM tech_sales
 -- 21. Calculate profit per Shop Name.
+SELECT shop_name,(sale_price - cost_price) AS profit_per_shop_name
+FROM tech_sales
 -- 22. Calculate profit margin per sale ((Sale Price - Cost Price) / Sale Price).
+SELECT *,((Sale_Price - Cost_Price) / Sale_Price) * 100 AS profit_margin
+FROM tech_sales
 -- 23. Determine which Continent has the highest total revenue.
+SELECT TOP 1 continent AS total_amount
+FROM tech_sales
+ORDER BY total_amount DESC
+
+SELECT TOP 1 continent,(sale_price - cost_price) AS total_revenue
+FROM tech_sales
+ORDER BY total_revenue DESC
 -- 24. Calculate average Sale Price per RAM size.
+SELECT ram, AVG(sale_price) AS avg_sale_price
+FROM tech_sales
+GROUP BY RAM
 -- 25. Find the PC Model with the highest Sale Price.
+SELECT TOP 1 pc_make, Sale_Price AS highest_price
+FROM tech_sales
+ORDER BY Sale_Price DESC
 -- 26. Calculate the average number of days between Purchase Date and Ship Date.
+
 -- 27. Determine which Sales Person Department generates the highest revenue.
+SELECT TOP 1 sales_person_department, (sale_price - cost_price) AS highest_revenue
+FROM tech_sales
+ORDER BY highest_revenue DESC
 -- 28. Calculate total revenue per Storage Capacity.
+SELECT storage_capacity,SUM(sale_price - cost_price) AS total_revenue
+FROM tech_sales
+GROUP BY Storage_Capacity
 -- 29. Identify sales where Sale Price is lower than PC Market Price.
+
 -- 30. Rank Sales Person Name by Total Sales per Employee using a window function.
+SELECT sales_person_name,total_sales_per_employee,
+	   RANK() OVER(ORDER BY total_sales_per_employee DESC) AS total
+	   FROM tech_sales
+
