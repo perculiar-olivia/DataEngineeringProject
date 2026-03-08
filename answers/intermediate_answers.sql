@@ -33,11 +33,6 @@ SELECT payment_method, AVG(Credit_Score) AS avg_credit_score
 FROM tech_sales
 GROUP BY payment_method
 -- 20. Calculate total Cost of Repairs per Sales Person Department.
-SELECT Sales_Person_Department, COUNT(*) AS sales_department 
+SELECT Sales_Person_Department, SUM(cast(Cost_of_Repairs as bigint)) AS total_cost_of_repairs
 FROM tech_sales
-GROUP BY Sales_Person_Department 
-UNION
-SELECT SUM(cast(Cost_of_Repairs as bigint)) AS total_cost_of_repairs
-FROM tech_sales
-
-
+GROUP BY Sales_Person_Department
