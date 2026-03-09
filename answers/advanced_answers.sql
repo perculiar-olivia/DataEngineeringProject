@@ -23,6 +23,12 @@ SELECT TOP 1 pc_make, Sale_Price AS highest_price
 FROM tech_sales
 ORDER BY Sale_Price DESC
 -- 26. Calculate the average number of days between Purchase Date and Ship Date.
+SELECT DATEDIFF(DAY, purchase_date, ship_date) AS DateDiffInDays
+FROM tech_sales
+
+SELECT ship_date
+FROM tech_sales
+WHERE TRY_CONVERT(datetime, Ship_Date) IS NULL
 
 -- 27. Determine which Sales Person Department generates the highest revenue.
 SELECT TOP 1 sales_person_department, (sale_price - cost_price) AS highest_revenue
@@ -33,9 +39,16 @@ SELECT storage_capacity,SUM(sale_price - cost_price) AS total_revenue
 FROM tech_sales
 GROUP BY Storage_Capacity
 -- 29. Identify sales where Sale Price is lower than PC Market Price.
-
+SELECT *
+FROM tech_sales
+WHERE Sale_Price < PC_Market_Price
 -- 30. Rank Sales Person Name by Total Sales per Employee using a window function.
-SELECT sales_person_name,total_sales_per_employee,
-	   RANK() OVER(ORDER BY total_sales_per_employee DESC) AS total
-	   FROM tech_sales
+SELECT Sales_Person_Name,Total_Sales_per_Employee,
+ROW_NUMBER () OVER(ORDER BY Total_Sales_per_Employee) AS sales_row_number,
+RANK () OVER(ORDER BY Total_Sales_per_Employee) AS overall_rank
+FROM tech_sales
 
+
+SELECT Sales_Person_Name,Total_Sales_per_Employee,
+SUM(Total_Sales_per_Employee) OVER(ORDER BY sales_person_name) AS running_total
+FROM tech_sales
