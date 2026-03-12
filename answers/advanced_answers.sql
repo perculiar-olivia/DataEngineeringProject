@@ -23,12 +23,17 @@ SELECT TOP 1 pc_make, Sale_Price AS highest_price
 FROM tech_sales
 ORDER BY Sale_Price DESC
 -- 26. Calculate the average number of days between Purchase Date and Ship Date.
-SELECT DATEDIFF(DAY, purchase_date, ship_date) AS DateDiffInDays
+SELECT AVG(DATEDIFF(DAY, 
+TRY_CAST(purchase_date AS datetime), 
+TRY_CAST(ship_date AS datetime))) AS DateDiffInDays
 FROM tech_sales
+WHERE Purchase_Date IS NOT NULL AND Ship_Date IS NOT NULL
 
-SELECT ship_date
+SELECT AVG(DATEDIFF(DAY,
+TRY_CONVERT(datetime,purchase_date), 
+TRY_CONVERT(datetime, ship_date))) AS DateDiffInDays
 FROM tech_sales
-WHERE TRY_CONVERT(datetime, Ship_Date) IS NULL
+WHERE purchase_date IS NOT NULL AND ship_date IS NOT NULL
 
 -- 27. Determine which Sales Person Department generates the highest revenue.
 SELECT TOP 1 sales_person_department, (sale_price - cost_price) AS highest_revenue
