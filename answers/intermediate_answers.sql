@@ -10,10 +10,17 @@ FROM tech_sales
 SELECT AVG(discount_amount) AS avg_discount_amount
 FROM tech_sales
 -- 14. Calculate total Finance Amount issued.
-SELECT COUNT(finance_amount) AS total_finance_amount
+SELECT SUM(CAST(finance_amount AS bigint)) AS total_finance_amount
+FROM tech_sales
+
+SELECT SUM(CONVERT(bigint,finance_amount)) AS total_finance_amount
 FROM tech_sales
 -- 15. Find total revenue per PC Make.
 SELECT pc_make, SUM(sale_price) AS total_revenue
+FROM tech_sales
+GROUP BY PC_Make
+
+SELECT pc_make, SUM(sale_price - Discount_Amount) AS total_revenue
 FROM tech_sales
 GROUP BY PC_Make
 -- 16. Find average Sale Price per Storage Type.
@@ -33,6 +40,10 @@ SELECT payment_method, AVG(Credit_Score) AS avg_credit_score
 FROM tech_sales
 GROUP BY payment_method
 -- 20. Calculate total Cost of Repairs per Sales Person Department.
-SELECT Sales_Person_Department, SUM(cast(Cost_of_Repairs as bigint)) AS total_cost_of_repairs
+SELECT Sales_Person_Department, SUM(CAST(Cost_of_Repairs AS bigint)) AS total_cost_of_repairs
+FROM tech_sales
+GROUP BY Sales_Person_Department
+
+SELECT Sales_Person_Department, SUM(CAST(Cost_of_Repairs AS int)) AS total_cost_of_repairs
 FROM tech_sales
 GROUP BY Sales_Person_Department
