@@ -20,7 +20,8 @@ FROM tech_sales
 GROUP BY Continent
 ORDER BY total_amount DESC
 
-SELECT TOP 1 continent,(sale_price - cost_price) AS total_revenue
+SELECT TOP 1 continent,
+(sale_price) AS total_revenue
 FROM tech_sales
 ORDER BY total_revenue DESC
 
@@ -30,7 +31,8 @@ FROM tech_sales
 GROUP BY RAM
 
 -- 25. Find the PC Model with the highest Sale Price.
-SELECT TOP 1 PC_Model, Sale_Price AS highest_price
+SELECT TOP 1 PC_Model,
+Sale_Price AS highest_price
 FROM tech_sales
 ORDER BY Sale_Price DESC
 
@@ -48,17 +50,13 @@ FROM tech_sales
 WHERE purchase_date IS NOT NULL AND ship_date IS NOT NULL
 
 -- 27. Determine which Sales Person Department generates the highest revenue.
-SELECT TOP 1 sales_person_department, (sale_price - cost_price) AS highest_revenue
-FROM tech_sales
-ORDER BY highest_revenue DESC
-
-SELECT TOP 1 sales_person_department, SUM(sale_price - cost_price) AS highest_revenue
+SELECT TOP 1 sales_person_department, SUM(sale_price) AS highest_revenue
 FROM tech_sales
 GROUP BY sales_person_department
 ORDER BY highest_revenue DESC
 
 -- 28. Calculate total revenue per Storage Capacity.
-SELECT storage_capacity,SUM(sale_price - cost_price) AS total_revenue
+SELECT storage_capacity,SUM(sale_price) AS total_revenue
 FROM tech_sales
 GROUP BY Storage_Capacity
 
